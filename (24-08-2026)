@@ -1,6 +1,6 @@
 use nisha;
 show tables;
-create table customers (
+create table customers ( 
 customer_id int unsigned not null auto_increment,
 email varchar(40) not null,
 fullname varchar(30) not null,
