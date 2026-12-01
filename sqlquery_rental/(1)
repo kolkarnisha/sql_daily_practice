@@ -1,4 +1,4 @@
--- Create Database
+-- Create Database 
 CREATE DATABASE marathahalli_rental;
 GO
 
