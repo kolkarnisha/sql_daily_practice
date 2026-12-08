@@ -1,7 +1,7 @@
 # Interview Attack Round - Basic SQL
 
  1. What is SQL?
-SQL stands for Structured Query Language. It is a language used to talk to the database. 
+SQL stands for Structured Query Language. It is a language used to talk to the database . 
 We use it to store, get, update, and delete data.
 
  2. What is MySQL?
