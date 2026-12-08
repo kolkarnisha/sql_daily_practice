@@ -6,7 +6,7 @@ Joins: INNER, LEFT, RIGHT, CROSS, SELF, multi-table JOINs, JOIN conditions, unma
 Exam rule: Don't memorize JOIN syntax. For every JOIN question, first identify what data you need, from which tables, and what should happen to unmatched rows
 
 SECTION A — MCQs
-1. Which key uniquely identifies each row in a table?
+1. Which key uniquely identifies each row in a table? 
 A. Foreign Key
 B. Primary Key
 C. Alternate Key
