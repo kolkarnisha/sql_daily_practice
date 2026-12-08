@@ -6,7 +6,7 @@ select now();
          c_name varchar(40) not null,
          c_email varchar(40) unique,
          c_status varchar(10) default "active"  ,
-         age int signed,
+         age int signed, 
          r_date timestamp);   */
 
 
