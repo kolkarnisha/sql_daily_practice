@@ -11,7 +11,7 @@ CREATE TABLE ai_users (
     job_title VARCHAR(100),
     years_of_experience DECIMAL(3,1),
     tokens_used_per_day INT,
-    amount_paid_per_day DECIMAL(10,2),
+    amount_paid_per_day DECIMAL(10,2), 
     city VARCHAR(50),
     signup_date DATE
 );
