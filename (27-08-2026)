@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS alg_crew (
     pincode CHAR(6),
     feedback TEXT
 );
-insert into alg_crew(id,name,course,location,email,mobilenum,pincode,feedback)
+insert into alg_crew(id,name,course,location,email,mobilenum,pincode,feedback) 
       values(1,"kolkarnisha","datanalysis","b.kothakota","neshakolkar@gmail.com"
                    ,8688581098,"517370","very practical training"),
 			(2,"kolkarzareentaj","pythonfullsatack","b.kothakota",
