@@ -8,7 +8,7 @@ GO
 
 -- Create Table
 CREATE TABLE pg_properties (
-    PG_id INT PRIMARY KEY IDENTITY(1,1), -- Auto increment in SQL Server
+    PG_id INT PRIMARY KEY IDENTITY(1,1), -- Auto increment in SQL Server 
     PG_name VARCHAR(150) NOT NULL,
     Estb_year INT, -- Use INT instead of YEAR
     Address_Area VARCHAR(255) NOT NULL,
