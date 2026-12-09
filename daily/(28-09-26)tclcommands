@@ -14,7 +14,7 @@ WHERE account_id = 102;
 UPDATE accounts
 SET balance = balance - 500
 WHERE account_id = 101;
-
+ 
 ROLLBACK TO SAVEPOINT after_debit;
 
 RELEASE SAVEPOINT after_debit;
