@@ -9,7 +9,7 @@ CREATE TABLE orders3 (
     product_name VARCHAR(100),           -- Product purchased
     category VARCHAR(50),                -- Product category  
     quantity INT UNSIGNED NOT NULL,      -- Number of units
-    unit_price DECIMAL(10,2) NOT NULL,  -- Price per unit
+    unit_price DECIMAL(10,2) NOT NULL,  -- Price per unit 
     sales_rep VARCHAR(100),              -- Employee handling sale 
     payment_method VARCHAR(30)         -- Payment type
 );
