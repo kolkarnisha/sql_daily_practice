@@ -1,0 +1,262 @@
+# ALGONEX IT SOLUTIONS - PYTHON & DATA ANALYTICS ASSESSMENT
+
+### General Instructions
+1. Attempt all questions
+2. Write clean, readable and logically correct code
+3. For SQL questions, write complete queries.
+4. For scenario-based questions, explain your approach along with the solution.
+5. Assume Python 3 and MySQL syntax unless mentioned otherwise.
+
+# SECTION A – EASY
+### Python Fundamentals
+Q1. What is the output?
+x = [10, 20, 30, 40]
+print(x[-2])
+
+A. 20  
+B. 30  
+C. 40  
+D. Error
+
+Q2. Which Python data structure stores key-value pairs?
+A. List  
+B. Tuple  
+C. Dictionary  
+D. Set
+
+Q3. What is the output?
+def calculate(a, b=5):
+    return a + b
+print(calculate(10))
+
+A. 10  
+B. 5  
+C. 15  
+D. Error
+
+Q4. Which keyword is used to handle exceptions in Python?
+A. catch  
+B. except  
+C. error  
+D. handle
+
+Q5. What does `len()` return?
+A. Number of elements  
+B. Memory size  
+C. Data type  
+D. Index position
+
+### MySQL
+Q6. Which SQL command retrieves records from a table?
+A. GET  
+B. SELECT  
+C. FETCH  
+D. OPEN
+
+Q7. Which clause filters records before grouping?
+A. HAVING  
+B. ORDER BY  
+C. WHERE  
+D. GROUP BY
+
+Q8. Which function counts the number of records?
+A. SUM()  
+B. AVG()  
+C. COUNT()  
+D. MAX()
+
+Q9. Which JOIN returns all records from the left table and matching records from the right table?
+A. INNER JOIN  
+B. LEFT JOIN  
+C. CROSS JOIN  
+D. SELF JOIN
+
+Q10. Which SQL command permanently removes a table structure and its records?
+A. DELETE  
+B. UPDATE  
+C. DROP  
+D. SELECT
+
+### Advanced Libraries – NumPy, Pandas & Matplotlib
+Q11. Which NumPy function creates an array?
+A. `np.list()`  
+B. `np.array()`  
+C. `np.create()`  
+D. `np.data()`
+
+Q12. Which Pandas function displays the first five rows by default?
+A. `tail()`  
+B. `info()`  
+C. `head()`  
+D. `describe()`
+
+Q13.* Which Pandas function identifies missing values?
+A. `isnull()`  
+B. `remove()`  
+C. `drop()`  
+D. `unique()`
+
+Q14. Which Pandas operation groups data based on a column?
+A. `merge()`  
+B. `groupby()`  
+C. `sort_values()`  
+D. `rename()`
+
+Q15. Which Matplotlib widget method connects a function to a button click?
+A. `show()`  
+B. `plot()`  
+C. `on_clicked()`  
+D. `button_click()`
+
+# SECTION B – MEDIUM
+### Q16. Python – Functions and Filtering (5 Marks)
+Write a Python function named `filter_passed_students()`
+
+Requirements:
+- Accept a list of student marks
+- Return only marks greater than or equal to 40
+- Count the number of passed students
+- Print the filtered marks and the pass count
+
+Example:
+marks = [35, 78, 90, 22, 45, 60]
+
+Expected result:
+Passed Marks: [78, 90, 45, 60]
+Number of Passed Students: 4
+
+### Q17. MySQL – GROUP BY and HAVING
+Consider this table: Employee
+ emp_id | emp_name | department | salary 
+| 1 | Ravi | IT | 40000 |
+| 2 | Priya | HR | 30000 |
+| 3 | Kiran | IT | 50000 |
+| 4 | Sneha | HR | 35000 |
+| 5 | Arun | Sales | 45000 |
+
+Write SQL queries to:
+1. Display all employees whose salary is greater than 35,000.
+2. Find the average salary in each department.
+3. Display departments having an average salary greater than 35,000.
+4. Display the highest salary.
+5. Sort employees by salary in descending order.
+
+### Q18. NumPy – Array Operations (5 Marks)
+Consider:
+import numpy as np
+sales = np.array([1000, 2000, 1500, 3000, 2500])
+
+Write Python statements to:
+1. Calculate total sales
+2. Calculate average sales
+3. Find maximum and minimum sales
+4. Filter sales greater than 1800
+5. Increase every sales value by 10%
+
+### Q19. Pandas – Data Cleaning and Analysis (5 Marks)
+Consider:
+import pandas as pd
+data = {
+    "Name": ["Ravi", "Priya", "Kiran", "Sneha"],
+    "Department": ["IT", "HR", "IT", "Sales"],
+    "Salary": [40000, 30000, None, 45000]
+}
+df = pd.DataFrame(data)
+Write code to:
+1. Display the first five records.
+2. Identify missing values.
+3. Replace missing salaries with the average salary.
+4. Calculate average salary department-wise.
+5. Display employees whose salary is greater than 35,000.
+
+### Q20. Matplotlib – Data Visualisation (5 Marks)
+You are given:
+months = ["Jan", "Feb", "Mar", "Apr"]
+sales = [10000, 15000, 12000, 20000]
+
+Write Python code to:
+1. Create a bar chart
+2. Give the chart a title
+3. Label the X-axis and Y-axis
+4. Display the sales values on the chart
+5. Display the chart using `plt.show()`
+
+# SECTION C – SCENARIO-BASED
+## Q21. Scenario 1 – E-commerce Sales Analysis (10 Marks)
+Business Situation: An e-commerce company stores its sales information in a CSV file named `sales.csv`
+
+The dataset contains:
+| order_id | order_date | region | product | quantity | unit_price |
+| 101 | 2026-01-05 | South | Laptop | 2 | 50000 |
+| 102 | 2026-01-08 | North | Mouse | 5 | 500 |
+| 103 | 2026-02-10 | South | Keyboard | 3 | 1500 |
+| 104 | 2026-02-15 | West | Laptop | 1 | 50000 |
+| 105 | 2026-03-01 | North | Monitor | 2 | 12000 |
+
+Your Tasks:
+1. Load the CSV file using Pandas.
+2. Create a new column named `total_amount` using quantity × unit price.
+3. Convert `order_date` into a proper datetime data type.
+4. Calculate total sales for each region using `groupby()`.
+5. Identify the product generating the highest total revenue.
+6. Create a month-wise sales summary.
+7. Visualise regional sales using a Matplotlib bar chart.
+Business Question: Which region and product are generating the highest revenue?
+
+## Q22. Scenario 2 – Student Management Database (10 Marks)
+Business Situation: A training company wants to analyse student enrolments in different courses
+
+Two MySQL tables are available:
+Students
+student_id | student_name | city |
+| 1 | Ravi | Bangalore |
+| 2 | Priya | Hyderabad |
+| 3 | Kiran | Chennai |
+| 4 | Sneha | Bangalore |
+
+Enrollments
+enrollment_id | student_id | course_name | fee |
+| 101 | 1 | Python | 10000 |
+| 102 | 2 | SQL | 8000 |
+| 103 | 1 | Data Analytics | 12000 |
+| 104 | 3 | Python | 10000 |
+
+Your Tasks:
+Write SQL queries to:
+1. Display student names along with their enrolled course names using INNER JOIN.
+2. Display all students, including those who have not enrolled in any course, using LEFT JOIN.
+3. Find the total course fees collected.
+4. Calculate the number of enrolments for each course.
+5. Display courses having more than one enrolment.
+6. Find the total fees paid by each student.
+Business Question: Which course is attracting the most enrolments, and which students have not enrolled in any course?
+
+## Q23. Scenario 3 – Business Performance and Data Quality (10 Marks)
+Business Situation: A company receives customer transaction data from multiple branches. Some records have missing values, inconsistent text, and invalid transaction amount
+You receive the following data:
+import pandas as pd
+import numpy as np
+data = {
+    "customer": ["Ravi", "Priya ", "Kiran", "Sneha", "Arun"],
+    "branch": ["Bangalore", "Hyderabad", "Bangalore",
+               "Chennai", "Hyderabad"],
+    "amount": [5000, 7000, np.nan, -2000, 9000],
+    "transactions": [2, 3, 1, 2, 4]
+}
+df = pd.DataFrame(data)
+
+Your Tasks:
+1. Identify missing values in the dataset.
+2. Remove unnecessary spaces from customer names.
+3. Identify invalid transaction amounts. Treat negative amounts as invalid.
+4. Replace missing amounts with an appropriate value and explain your choice.
+5. Create a new column `revenue_per_transaction`.
+6. Calculate total revenue branch-wise.
+7. Create a visualisation comparing branch-wise revenue.
+8. Explain two business insights that management can obtain from this analysis.
+
+Business Question: Which branch is performing better, and how would you ensure that incorrect data does not affect business decisions?
+
+ALGONEX IT Solutions 
+Learn – Build – Get Hired
+Think logically. Write clean code. Solve real problems
