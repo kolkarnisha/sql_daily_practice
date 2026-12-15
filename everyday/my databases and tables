@@ -2,7 +2,7 @@ show databases;
 use algonex;
 show tables;
 /* alg_crew 
-crew
+crew 
 customers
 customers1 
 order_dashboard
