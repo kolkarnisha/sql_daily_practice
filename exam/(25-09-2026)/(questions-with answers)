@@ -1,5 +1,5 @@
 MySQL EXAM — KEYS & JOINS
-Topic Coverage
+Topic Coverage 
 Keys: Primary Key, Foreign Key, Candidate Key, Alternate Key, Super Key, Composite Key, Unique Key, Natural vs Surrogate Key
 Joins: INNER, LEFT, RIGHT, CROSS, SELF, multi-table JOINs, JOIN conditions, unmatched records, practical scenarios
 
