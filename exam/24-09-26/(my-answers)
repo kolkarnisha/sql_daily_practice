@@ -4,7 +4,7 @@ select now();
  /* create table customers (
          c_id int  primary key,
          c_name varchar(40) not null,
-         c_email varchar(40) unique,
+         c_email varchar(40) unique, 
          c_status varchar(10) default "active"  ,
          age int signed, 
          r_date timestamp);   */
