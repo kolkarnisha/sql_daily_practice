@@ -4,6 +4,6 @@ delimiter //
 create procedure get_all()
  BEGIN
 SELECT  * from algonex_crew;  
-end//
+end// 
 delimiter ;
 call get_all;
