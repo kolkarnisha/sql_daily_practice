@@ -1,0 +1,207 @@
+-- ============================================================
+-- SQL REVISION - DAY 2
+-- LEVEL: BEGINNER TO INTERMEDIATE
+-- 10 PROBLEMS WITH SOLUTIONS AND EXPLANATIONS
+-- ============================================================
+
+
+-- ============================================================
+-- PROBLEM 1: COUNT TOTAL EMPLOYEES
+-- ============================================================
+
+SELECT COUNT(*) AS total_employees
+FROM employees;
+
+-- Explanation:
+-- COUNT(*) counts all rows.
+-- Expected Output: 8
+
+
+-- ============================================================
+-- PROBLEM 2: FIND THE AVERAGE EMPLOYEE SALARY
+-- ============================================================
+
+SELECT ROUND(AVG(salary), 2) AS average_salary
+FROM employees;
+
+-- Explanation:
+-- AVG() calculates the average.
+-- ROUND() controls decimal places.
+-- Expected Output: 42375.00
+
+
+-- ============================================================
+-- PROBLEM 3: FIND MAXIMUM AND MINIMUM SALARY
+-- ============================================================
+
+SELECT
+    MAX(salary) AS highest_salary,
+    MIN(salary) AS lowest_salary
+FROM employees;
+
+-- Explanation:
+-- MAX() returns the highest value.
+-- MIN() returns the lowest value.
+-- Expected Output:
+-- Highest: 60000
+-- Lowest: 30000
+
+
+-- ============================================================
+-- PROBLEM 4: FIND TOTAL SALARY EXPENDITURE
+-- ============================================================
+
+SELECT SUM(salary) AS total_salary
+FROM employees;
+
+-- Explanation:
+-- SUM() adds all salary values.
+-- Expected Output: 339000
+
+
+-- ============================================================
+-- PROBLEM 5: COUNT EMPLOYEES IN EACH DEPARTMENT
+-- ============================================================
+
+SELECT
+    department,
+    COUNT(*) AS employee_count
+FROM employees
+GROUP BY department
+ORDER BY department;
+
+-- Explanation:
+-- GROUP BY creates groups based on department.
+-- COUNT(*) counts employees in each group.
+--
+-- Expected:
+-- Finance: 2
+-- HR: 2
+-- IT: 3
+-- Sales: 1
+
+
+-- ============================================================
+-- PROBLEM 6: FIND AVERAGE SALARY BY DEPARTMENT
+-- ============================================================
+
+SELECT
+    department,
+    ROUND(AVG(salary), 2) AS avg_salary
+FROM employees
+GROUP BY department
+ORDER BY department;
+
+-- Explanation:
+-- GROUP BY separates employees by department.
+-- AVG() calculates each department's average salary.
+--
+-- Expected:
+-- Finance: 41000
+-- HR: 32500
+-- IT: 53333.33
+-- Sales: 32000
+
+
+-- ============================================================
+-- PROBLEM 7: FIND DEPARTMENTS WITH MORE THAN 2 EMPLOYEES
+-- ============================================================
+
+SELECT
+    department,
+    COUNT(*) AS total
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 2;
+
+-- Explanation:
+-- WHERE filters rows before grouping.
+-- HAVING filters groups after aggregation.
+--
+-- Expected:
+-- IT: 3
+
+
+-- ============================================================
+-- PROBLEM 8: CLASSIFY EMPLOYEES BY SALARY
+-- ============================================================
+
+SELECT
+    emp_name,
+    salary,
+    CASE
+        WHEN salary >= 50000 THEN 'High'
+        WHEN salary >= 40000 THEN 'Medium'
+        ELSE 'Low'
+    END AS salary_category
+FROM employees
+ORDER BY emp_id;
+
+-- Explanation:
+-- CASE works like if-elif-else in Python.
+--
+-- Salary >= 50000: High
+-- Salary >= 40000: Medium
+-- Otherwise: Low
+
+
+-- ============================================================
+-- PROBLEM 9: FIND EMPLOYEES EARNING ABOVE COMPANY AVERAGE
+-- ============================================================
+
+SELECT emp_name, salary
+FROM employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM employees
+)
+ORDER BY salary DESC;
+
+-- Explanation:
+-- The inner query calculates average salary.
+-- The outer query selects salaries above that average.
+--
+-- Company Average: 42375
+-- Expected:
+-- Kiran: 60000
+-- Priya: 55000
+-- Nisha: 45000
+
+
+-- ============================================================
+-- PROBLEM 10: REPLACE NULL VALUES USING COALESCE
+-- ============================================================
+
+-- First, create a sample table.
+
+CREATE TABLE employee_bonus (
+    emp_id INT PRIMARY KEY,
+    bonus INT
+);
+
+INSERT INTO employee_bonus VALUES
+(1, 5000),
+(2, NULL),
+(3, 7000),
+(4, NULL);
+
+SELECT
+    emp_id,
+    COALESCE(bonus, 0) AS final_bonus
+FROM employee_bonus
+ORDER BY emp_id;
+
+-- Explanation:
+-- COALESCE() returns the first non-NULL value.
+-- NULL bonuses are displayed as 0.
+--
+-- Expected:
+-- 1: 5000
+-- 2: 0
+-- 3: 7000
+-- 4: 0
+
+
+-- ============================================================
+-- END OF SQL REVISION - DAY 2
+-- ============================================================
