@@ -1,0 +1,170 @@
+-- ============================================================
+-- SQL REVISION - DAY 1
+-- LEVEL: BEGINNER
+-- 10 PROBLEMS WITH SOLUTIONS AND EXPLANATIONS
+-- ============================================================
+
+-- STEP 1: CREATE TABLE
+
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    department VARCHAR(50),
+    salary INT,
+    city VARCHAR(50),
+    age INT
+);
+
+-- STEP 2: INSERT SAMPLE DATA
+
+INSERT INTO employees VALUES
+(1, 'Nisha', 'IT', 45000, 'Bengaluru', 24),
+(2, 'Rahul', 'HR', 30000, 'Hyderabad', 28),
+(3, 'Priya', 'IT', 55000, 'Chennai', 26),
+(4, 'Amit', 'Finance', 40000, 'Bengaluru', 30),
+(5, 'Sneha', 'HR', 35000, 'Hyderabad', 25),
+(6, 'Kiran', 'IT', 60000, 'Pune', 29),
+(7, 'Ravi', 'Finance', 42000, 'Chennai', 27),
+(8, 'Anjali', 'Sales', 32000, 'Bengaluru', 23);
+
+
+-- ============================================================
+-- PROBLEM 1: DISPLAY ALL EMPLOYEES
+-- ============================================================
+
+SELECT * FROM employees;
+
+-- Explanation:
+-- SELECT retrieves data.
+-- * represents all columns.
+-- FROM specifies the table.
+-- Expected: All 8 employee records.
+
+
+-- ============================================================
+-- PROBLEM 2: DISPLAY EMPLOYEE NAMES AND SALARIES
+-- ============================================================
+
+SELECT emp_name, salary
+FROM employees;
+
+-- Explanation:
+-- Select only the required columns.
+-- Expected: 8 rows with names and salaries.
+
+
+-- ============================================================
+-- PROBLEM 3: FIND EMPLOYEES EARNING ABOVE 40000
+-- ============================================================
+
+SELECT *
+FROM employees
+WHERE salary > 40000;
+
+-- Explanation:
+-- WHERE filters records based on a condition.
+-- Expected Names:
+-- Nisha, Priya, Kiran, Ravi
+
+
+-- ============================================================
+-- PROBLEM 4: DISPLAY EMPLOYEES BY SALARY DESCENDING
+-- ============================================================
+
+SELECT emp_name, salary
+FROM employees
+ORDER BY salary DESC;
+
+-- Explanation:
+-- ORDER BY sorts results.
+-- DESC means highest to lowest.
+-- Expected: Kiran first, Rahul last.
+
+
+-- ============================================================
+-- PROBLEM 5: DISPLAY UNIQUE DEPARTMENTS
+-- ============================================================
+
+SELECT DISTINCT department
+FROM employees;
+
+-- Explanation:
+-- DISTINCT removes duplicate values.
+-- Expected: IT, HR, Finance, Sales
+
+
+-- ============================================================
+-- PROBLEM 6: FIND THE TOP 3 HIGHEST-PAID EMPLOYEES
+-- ============================================================
+
+SELECT emp_name, salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 3;
+
+-- Explanation:
+-- ORDER BY sorts salaries from highest to lowest.
+-- LIMIT restricts the number of returned rows.
+-- Expected:
+-- Kiran 60000
+-- Priya 55000
+-- Nisha 45000
+
+
+-- ============================================================
+-- PROBLEM 7: FIND EMPLOYEES WITH SALARY BETWEEN 30000 AND 45000
+-- ============================================================
+
+SELECT emp_name, salary
+FROM employees
+WHERE salary BETWEEN 30000 AND 45000;
+
+-- Explanation:
+-- BETWEEN includes both boundary values.
+-- Expected: 6 employees.
+
+
+-- ============================================================
+-- PROBLEM 8: FIND EMPLOYEES FROM BENGALURU OR HYDERABAD
+-- ============================================================
+
+SELECT emp_name, city
+FROM employees
+WHERE city IN ('Bengaluru', 'Hyderabad');
+
+-- Explanation:
+-- IN checks whether a value belongs to a list.
+-- Expected: 5 employees.
+
+
+-- ============================================================
+-- PROBLEM 9: FIND EMPLOYEES WHOSE NAMES START WITH 'A'
+-- ============================================================
+
+SELECT emp_name
+FROM employees
+WHERE emp_name LIKE 'A%';
+
+-- Explanation:
+-- LIKE performs pattern matching.
+-- A% means the name starts with A.
+-- Expected: Amit, Anjali
+
+
+-- ============================================================
+-- PROBLEM 10: FIND IT EMPLOYEES EARNING ABOVE 50000
+-- ============================================================
+
+SELECT emp_name, department, salary
+FROM employees
+WHERE department = 'IT'
+AND salary > 50000;
+
+-- Explanation:
+-- AND requires both conditions to be true.
+-- Expected: Priya, Kiran
+
+
+-- ============================================================
+-- END OF SQL REVISION - DAY 1
+-- ============================================================
