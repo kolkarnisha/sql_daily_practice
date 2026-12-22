@@ -1,0 +1,295 @@
+-- ============================================================
+-- SQL REVISION - DAY 3
+-- LEVEL: INTERMEDIATE
+-- 10 PROBLEMS WITH SOLUTIONS AND EXPLANATIONS
+-- MYSQL 8.0+
+-- ============================================================
+
+
+-- STEP 1: CREATE DEPARTMENTS TABLE
+
+CREATE TABLE departments (
+    dept_name VARCHAR(50) PRIMARY KEY,
+    manager_name VARCHAR(50)
+);
+
+INSERT INTO departments VALUES
+('IT', 'Arjun'),
+('HR', 'Meena'),
+('Finance', 'Suresh'),
+('Sales', 'Vikram'),
+('Marketing', 'Divya');
+
+
+-- STEP 2: CREATE PROJECTS TABLE
+
+CREATE TABLE projects (
+    project_id INT PRIMARY KEY,
+    project_name VARCHAR(50),
+    emp_id INT
+);
+
+INSERT INTO projects VALUES
+(101, 'Jobnex', 1),
+(102, 'Analytics Dashboard', 3),
+(103, 'Website Development', 6),
+(104, 'Payroll System', 4),
+(105, 'Customer Portal', 1);
+
+
+-- ============================================================
+-- PROBLEM 1: INNER JOIN
+-- DISPLAY EMPLOYEES WITH THEIR DEPARTMENT MANAGERS
+-- ============================================================
+
+SELECT
+    e.emp_name,
+    e.department,
+    d.manager_name
+FROM employees e
+INNER JOIN departments d
+ON e.department = d.dept_name
+ORDER BY e.emp_id;
+
+-- Explanation:
+-- INNER JOIN returns matching rows from both tables.
+-- ON defines the matching condition.
+-- Expected: 8 employees with their department managers.
+
+
+-- ============================================================
+-- PROBLEM 2: LEFT JOIN
+-- DISPLAY ALL EMPLOYEES AND THEIR PROJECTS
+-- ============================================================
+
+SELECT
+    e.emp_name,
+    p.project_name
+FROM employees e
+LEFT JOIN projects p
+ON e.emp_id = p.emp_id
+ORDER BY e.emp_id, p.project_id;
+
+-- Explanation:
+-- LEFT JOIN returns every employee.
+-- Employees without projects show NULL.
+-- Employees with multiple projects appear multiple times.
+-- Expected: 9 rows.
+
+
+-- ============================================================
+-- PROBLEM 3: RIGHT JOIN
+-- DISPLAY ALL DEPARTMENTS AND THEIR EMPLOYEES
+-- ============================================================
+
+SELECT
+    d.dept_name,
+    e.emp_name
+FROM employees e
+RIGHT JOIN departments d
+ON e.department = d.dept_name
+ORDER BY d.dept_name, e.emp_name;
+
+-- Explanation:
+-- RIGHT JOIN returns every department.
+-- Marketing has no employees, so emp_name is NULL.
+-- Expected: 9 rows.
+
+
+-- ============================================================
+-- PROBLEM 4: FIND EMPLOYEES WITHOUT PROJECTS
+-- ============================================================
+
+SELECT
+    e.emp_id,
+    e.emp_name
+FROM employees e
+LEFT JOIN projects p
+ON e.emp_id = p.emp_id
+WHERE p.project_id IS NULL
+ORDER BY e.emp_id;
+
+-- Explanation:
+-- LEFT JOIN keeps all employees.
+-- IS NULL identifies employees without matching projects.
+--
+-- Expected:
+-- Rahul
+-- Sneha
+-- Ravi
+-- Anjali
+
+
+-- ============================================================
+-- PROBLEM 5: FIND THE SECOND HIGHEST SALARY
+-- ============================================================
+
+SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM employees
+);
+
+-- Explanation:
+-- Inner query finds the highest salary.
+-- Outer query finds the highest salary below it.
+-- Expected Output: 55000
+
+
+-- ============================================================
+-- PROBLEM 6: RANK EMPLOYEES BY SALARY
+-- ============================================================
+
+SELECT
+    emp_name,
+    salary,
+    RANK() OVER (
+        ORDER BY salary DESC
+    ) AS salary_rank
+FROM employees
+ORDER BY salary_rank;
+
+-- Explanation:
+-- RANK() assigns ranks based on salary.
+-- Equal salaries receive the same rank.
+-- RANK() skips subsequent ranks after ties.
+--
+-- Expected:
+-- Kiran: Rank 1
+-- Priya: Rank 2
+-- Nisha: Rank 3
+-- Ravi: Rank 4
+-- Amit: Rank 5
+-- Sneha: Rank 6
+-- Anjali: Rank 7
+-- Rahul: Rank 8
+
+
+-- ============================================================
+-- PROBLEM 7: RANK EMPLOYEES WITHIN EACH DEPARTMENT
+-- ============================================================
+
+SELECT
+    emp_name,
+    department,
+    salary,
+    DENSE_RANK() OVER (
+        PARTITION BY department
+        ORDER BY salary DESC
+    ) AS dept_rank
+FROM employees
+ORDER BY department, dept_rank;
+
+-- Explanation:
+-- PARTITION BY divides rows into department groups.
+-- DENSE_RANK() assigns ranks within each group.
+-- Unlike RANK(), DENSE_RANK() does not skip ranks.
+--
+-- Example for IT:
+-- Kiran: 1
+-- Priya: 2
+-- Nisha: 3
+
+
+-- ============================================================
+-- PROBLEM 8: USE A CTE TO FIND HIGH-SALARY EMPLOYEES
+-- ============================================================
+
+WITH high_salary AS (
+    SELECT emp_name, department, salary
+    FROM employees
+    WHERE salary > 45000
+)
+SELECT *
+FROM high_salary
+ORDER BY salary DESC;
+
+-- Explanation:
+-- CTE means Common Table Expression.
+-- WITH defines a temporary named result.
+-- The main query reads from that result.
+--
+-- Expected:
+-- Kiran: 60000
+-- Priya: 55000
+
+
+-- ============================================================
+-- PROBLEM 9: FIND EMPLOYEES EARNING ABOVE
+-- THEIR DEPARTMENT'S AVERAGE SALARY
+-- ============================================================
+
+SELECT
+    e.emp_name,
+    e.department,
+    e.salary
+FROM employees e
+WHERE e.salary > (
+    SELECT AVG(e2.salary)
+    FROM employees e2
+    WHERE e2.department = e.department
+)
+ORDER BY e.department, e.salary DESC;
+
+-- Explanation:
+-- This is a correlated subquery.
+-- The inner query calculates the average salary
+-- for the current employee's department.
+--
+-- Expected:
+-- Ravi: Finance
+-- Sneha: HR
+-- Kiran: IT
+
+
+-- ============================================================
+-- PROBLEM 10: COUNT PROJECTS ASSIGNED TO EACH EMPLOYEE
+-- ============================================================
+
+SELECT
+    e.emp_name,
+    COUNT(p.project_id) AS total_projects
+FROM employees e
+LEFT JOIN projects p
+ON e.emp_id = p.emp_id
+GROUP BY e.emp_id, e.emp_name
+ORDER BY total_projects DESC, e.emp_name;
+
+-- Explanation:
+-- LEFT JOIN includes employees with zero projects.
+-- COUNT(project_id) counts only matching project records.
+-- GROUP BY creates one result per employee.
+--
+-- Expected:
+-- Nisha: 2
+-- Amit: 1
+-- Kiran: 1
+-- Priya: 1
+-- Others: 0
+
+
+-- ============================================================
+-- BONUS: SELF JOIN EXAMPLE
+-- FIND EMPLOYEES WORKING IN THE SAME DEPARTMENT
+-- ============================================================
+
+SELECT
+    e1.emp_name AS employee_1,
+    e2.emp_name AS employee_2,
+    e1.department
+FROM employees e1
+JOIN employees e2
+ON e1.department = e2.department
+AND e1.emp_id < e2.emp_id
+ORDER BY e1.department, e1.emp_id, e2.emp_id;
+
+-- Explanation:
+-- SELF JOIN joins a table with itself.
+-- e1.emp_id < e2.emp_id prevents duplicate pairs
+-- and avoids matching employees with themselves.
+
+
+-- ============================================================
+-- END OF SQL REVISION - DAY 3
+-- ============================================================
