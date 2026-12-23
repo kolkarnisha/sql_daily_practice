@@ -6,7 +6,7 @@
 
 
 -- ============================================================
--- PROBLEM 1: COUNT TOTAL EMPLOYEES
+-- PROBLEM 1: COUNT TOTAL EMPLOYEES 
 -- ============================================================
 
 SELECT COUNT(*) AS total_employees
