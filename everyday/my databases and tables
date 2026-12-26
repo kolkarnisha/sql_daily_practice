@@ -1,7 +1,7 @@
 show databases;
 use algonex;
 show tables;
-/* alg_crew 
+/* alg_crew  
 crew 
 customers
 customers1 
