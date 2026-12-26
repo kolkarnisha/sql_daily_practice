@@ -1,6 +1,6 @@
 MySQL EXAM — KEYS & JOINS
 Topic Coverage 
-Keys: Primary Key, Foreign Key, Candidate Key, Alternate Key, Super Key, Composite Key, Unique Key, Natural vs Surrogate Key
+Keys: Primary Key, Foreign Key, Candidate Key, Alternate Key, Super Key, Composite Key, Unique Key, Natural vs Surrogate Key 
 Joins: INNER, LEFT, RIGHT, CROSS, SELF, multi-table JOINs, JOIN conditions, unmatched records, practical scenarios
 
 Exam rule: Don't memorize JOIN syntax. For every JOIN question, first identify what data you need, from which tables, and what should happen to unmatched rows
