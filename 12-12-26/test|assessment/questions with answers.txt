@@ -4,7 +4,7 @@
 1. Attempt all questions
 2. Write clean, readable and logically correct code
 3. For SQL questions, write complete queries.
-4. For scenario-based questions, explain your approach along with the solution.
+4. For scenario-based questions, explain your approach along with the solution. 
 5. Assume Python 3 and MySQL syntax unless mentioned otherwise.
 
 # SECTION A – EASY
