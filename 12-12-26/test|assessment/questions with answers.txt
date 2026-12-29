@@ -1,6 +1,6 @@
 # ALGONEX IT SOLUTIONS - PYTHON & DATA ANALYTICS ASSESSMENT
 
-### General Instructions
+### General Instructions 
 1. Attempt all questions
 2. Write clean, readable and logically correct code
 3. For SQL questions, write complete queries.
