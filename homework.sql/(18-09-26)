@@ -3,7 +3,7 @@ show databases;
 use marathahalli_rental;
 show tables;
 select * from pg_properties;
-/* *Beginner Quesztions::*/
+/* *Beginner Quesztions::*/ 
 -- find all pgs where category =ladies
 select pg_name,category from pg_properties where category="ladies";
 --    Find all PGs with CCTV
